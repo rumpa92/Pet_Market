@@ -55,7 +55,7 @@ import CheckoutSummary from './components/CheckoutSummary.vue';
 
 export default {
   name: 'AppShell',
-  components: { HeaderBar, ProductGrid, CartDrawer, TopBanner, LocationBar, HeroBanner, CategoryHighlights, PopularCategories, FeaturedCollections, ServiceSection, AdoptionSpotlight, NewsletterBanner, BlogTips, ReviewsSection, PersonalizedRecommendations, LoyaltyBanner, SiteFooter }
+  components: { HeaderBar, ProductGrid, CartDrawer, TopBanner, LocationBar, HeroBanner, CategoryHighlights, PopularCategories, FeaturedCollections, ServiceSection, AdoptionSpotlight, NewsletterBanner, BlogTips, ReviewsSection, PersonalizedRecommendations, LoyaltyBanner, SiteFooter, CheckoutSummary }
 }
 </script>
 
