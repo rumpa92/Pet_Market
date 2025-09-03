@@ -1,0 +1,165 @@
+<template>
+  <div v-if="open && product" class="pd-mask" role="dialog" aria-modal="true">
+    <aside class="pd-panel">
+      <header class="pd-header">
+        <h2 class="brand-title">{{ product.name }}</h2>
+        <button class="icon-btn" @click="close">Close</button>
+      </header>
+      <div class="pd-body">
+        <div class="pd-grid">
+          <div class="pd-media">
+            <div class="pd-image" @pointerdown="startSwipe" @pointerup="endSwipe">
+              <img :src="currentImage" :alt="product.name" class="pd-img" />
+            </div>
+            <div class="pd-thumbs">
+              <button v-for="(img,i) in gallery" :key="i" class="pd-thumb" :aria-pressed="i===index" @click="go(i)">
+                <img :src="img" :alt="product.name + ' image ' + (i+1)" />
+              </button>
+              <button class="pd-360" @click="spin">360°</button>
+            </div>
+          </div>
+
+          <div class="pd-info">
+            <p class="card-sub">For: {{ product.category }}</p>
+            <div class="stars">{{ '★'.repeat(Math.round(product.rating||0)) }}{{ '☆'.repeat(5-Math.round(product.rating||0)) }} <span class="card-sub">({{ reviewsCount }})</span></div>
+
+            <div class="pd-price">
+              <span class="pd-final">${{ product.price.toFixed(2) }}</span>
+              <span v-if="product.msrp" class="pd-msrp">${{ product.msrp.toFixed(2) }}</span>
+              <span v-if="product.discount" class="pd-offer">{{ Math.round(product.discount*100) }}% OFF</span>
+            </div>
+
+            <div v-if="product.variants" class="pd-variants">
+              <div v-for="(opts,name) in product.variants" :key="name" class="pd-variant">
+                <div class="pd-variant-name">{{ name }}</div>
+                <div class="pd-variant-options">
+                  <button v-for="opt in opts" :key="opt" class="pill" :aria-pressed="isSelected(name,opt)" @click="selectVariant(name,opt)">{{ opt }}</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="qty-wrap">
+              <button class="qty-btn" @click="dec">−</button>
+              <span>{{ qty }}</span>
+              <button class="qty-btn" @click="inc">＋</button>
+            </div>
+
+            <div class="pd-cta">
+              <button class="btn-primary" @click="add">Add to Cart</button>
+              <button class="icon-btn" @click="buyNow">Buy Now</button>
+            </div>
+
+            <div class="pd-badges">
+              <span class="badge-pill">🔒 Secure checkout</span>
+              <span class="badge-pill">🩺 Vet-approved</span>
+              <span class="badge-pill">🌿 Eco-friendly</span>
+              <span v-if="product.freeShipping" class="badge-pill">🚚 Free shipping</span>
+            </div>
+
+            <div v-if="product.features && product.features.length" class="pd-section">
+              <h3 class="card-title">Key Features</h3>
+              <ul class="list"><li v-for="(f,i) in product.features" :key="i">{{ f }}</li></ul>
+            </div>
+            <div v-if="product.care && product.care.length" class="pd-section">
+              <h3 class="card-title">Care Instructions</h3>
+              <ul class="list"><li v-for="(c,i) in product.care" :key="i">{{ c }}</li></ul>
+            </div>
+
+            <div class="pd-delivery card-sub">Estimated delivery: {{ eta }}.</div>
+          </div>
+        </div>
+
+        <div class="pd-related" v-if="related.length">
+          <h3 class="card-title">You May Also Like</h3>
+          <div class="grid">
+            <ProductCard v-for="p in related" :key="p.id" :product="p" @add="addVia(p.id)" />
+          </div>
+        </div>
+
+        <div class="pd-reviews">
+          <h3 class="card-title">Customer Reviews</h3>
+          <ul class="list"><li v-for="(r,i) in userReviews" :key="i">“{{ r.text }}” — {{ r.name }} ({{ r.stars }}★)</li></ul>
+          <form class="checkout-form" @submit.prevent="submitReview">
+            <input class="search-field" placeholder="Your name" v-model="form.name" required />
+            <select class="search-field" v-model.number="form.stars" required>
+              <option :value="5">5</option>
+              <option :value="4">4</option>
+              <option :value="3">3</option>
+              <option :value="2">2</option>
+              <option :value="1">1</option>
+            </select>
+            <textarea class="search-field" rows="3" placeholder="Write a review" v-model="form.text" required></textarea>
+            <input class="search-field" placeholder="Photo URL (optional)" v-model="form.photo" />
+            <button class="btn-primary" type="submit">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+</template>
+<script>
+import ProductCard from './ProductCard.vue';
+export default {
+  name:'ProductDetails',
+  components:{ ProductCard },
+  data(){ return { index:0, spinning:false, startX:0, qty:1, selections:{}, form:{ name:'', stars:5, text:'', photo:'' } } },
+  computed:{
+    open(){ return this.$store.getters['ui/productOpen']; },
+    id(){ return this.$store.getters['ui/activeProductId']; },
+    product(){ return this.$store.getters['products/allProducts'].find(p=>p.id===this.id); },
+    gallery(){ return (this.product && this.product.gallery) ? this.product.gallery : [this.product?.image]; },
+    currentImage(){ return this.gallery[this.index] || this.gallery[0]; },
+    eta(){ const d=new Date(); d.setDate(d.getDate()+2); return d.toDateString(); },
+    userReviews(){ return this.$store.getters['products/userReviews'](this.id); },
+    reviewsCount(){ return (this.product?.reviews||0) + this.userReviews.length; },
+    related(){
+      const all = this.$store.getters['products/allProducts'];
+      if(!this.product) return [];
+      return all.filter(p=>p.category===this.product.category && p.id!==this.product.id).slice(0,4);
+    }
+  },
+  methods:{
+    close(){ this.$store.dispatch('ui/closeProduct'); },
+    go(i){ this.index = i; },
+    spin(){ this.index = (this.index+1)%this.gallery.length; },
+    startSwipe(e){ this.startX = e.clientX; },
+    endSwipe(e){ if(this.startX && Math.abs(e.clientX-this.startX)>30){ this.index = e.clientX<this.startX ? Math.min(this.index+1,this.gallery.length-1) : Math.max(this.index-1,0); } this.startX=0; },
+    isSelected(name,opt){ return this.selections[name]===opt; },
+    selectVariant(name,opt){ this.$set(this.selections, name, opt); },
+    inc(){ this.qty++; },
+    dec(){ this.qty = Math.max(1, this.qty-1); },
+    add(){ if(this.product) this.$store.dispatch('cart/addToCart', { id:this.product.id, qty:this.qty }); },
+    buyNow(){ this.add(); this.$store.dispatch('ui/gotoCheckout'); },
+    addVia(id){ this.$store.dispatch('cart/addToCart', { id, qty:1 }); },
+    submitReview(){ if(!this.id) return; this.$store.dispatch('products/addReview', { id:this.id, review:{ ...this.form } }); this.form={ name:'', stars:5, text:'', photo:'' }; }
+  }
+}
+</script>
+<style scoped>
+.pd-mask{position:fixed;inset:0;background:rgba(2,6,14,.6);backdrop-filter:blur(2px);display:flex;justify-content:center;align-items:center;z-index:70}
+.pd-panel{width:min(1100px,100%);max-height:95vh;overflow:auto;background:linear-gradient(180deg,#0b0f1a,#0b1020);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+.pd-header{display:flex;align-items:center;justify-content:space-between;padding:var(--space-xl);border-bottom:1px solid rgba(255,255,255,.06)}
+.pd-body{padding:var(--space-xl);display:flex;flex-direction:column;gap:var(--space-xl)}
+.pd-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-xl)}
+@media(max-width:900px){.pd-grid{grid-template-columns:1fr}}
+.pd-media{display:flex;flex-direction:column;gap:var(--space-md)}
+.pd-image{border-radius:var(--radius-md);overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0c1326}
+.pd-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.pd-img:hover{transform:scale(1.02)}
+.pd-thumbs{display:flex;gap:.5rem;flex-wrap:wrap}
+.pd-thumb{width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.06)}
+.pd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-360{padding:.4rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:var(--text)}
+.pd-info{display:flex;flex-direction:column;gap:.75rem}
+.pd-price{display:flex;align-items:center;gap:.5rem}
+.pd-final{font-weight:900}
+.pd-msrp{text-decoration:line-through;color:var(--muted)}
+.pd-offer{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);padding:.1rem .4rem;border-radius:6px}
+.pd-variants{display:flex;flex-direction:column;gap:.5rem}
+.pd-variant-name{font-weight:700}
+.pd-variant-options{display:flex;gap:.35rem;flex-wrap:wrap}
+.pd-cta{display:flex;gap:.5rem;flex-wrap:wrap}
+.pd-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.pd-section{margin-top:.5rem}
+.pd-related{margin-top:var(--space-xl)}
+</style>
