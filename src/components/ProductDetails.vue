@@ -77,9 +77,43 @@
         </div>
 
         <div class="pd-reviews">
-          <h3 class="card-title">Customer Reviews</h3>
-          <ul class="list"><li v-for="(r,i) in userReviews" :key="i">“{{ r.text }}” — {{ r.name }} ({{ r.stars }}★)</li></ul>
-          <form class="review-form" @submit.prevent="submitReview">
+          <div class="review-toolbar">
+            <h3 class="card-title">Customer Reviews</h3>
+            <button class="btn-primary" type="button" @click="showReviewForm = !showReviewForm">Write a Review</button>
+          </div>
+
+          <div class="review-stats">
+            <div class="review-stat">
+              <p class="stat-label">Total Reviews</p>
+              <div class="stat-value">{{ reviewsCount }}</div>
+            </div>
+            <div class="review-stat">
+              <p class="stat-label">Average Rating</p>
+              <div class="stat-value">{{ averageRating.toFixed(1) }}</div>
+              <div class="stars">{{ '★'.repeat(Math.round(averageRating)) }}{{ '☆'.repeat(5-Math.round(averageRating)) }}</div>
+            </div>
+          </div>
+
+          <ul class="review-list">
+            <li v-for="(r,i) in userReviews" :key="i" class="review-card">
+              <div class="review-avatar">
+                <img v-if="r.photo" :src="r.photo" :alt="r.name" />
+                <span v-else>{{ initial(r.name) }}</span>
+              </div>
+              <div class="review-content">
+                <div class="review-head">
+                  <p class="review-name">{{ r.name }}</p>
+                  <div class="review-meta">
+                    <span class="stars">{{ '★'.repeat(r.stars) }}{{ '☆'.repeat(5-r.stars) }}</span>
+                    <span v-if="r.date">· {{ formatDate(r.date) }}</span>
+                  </div>
+                </div>
+                <p class="review-text">“{{ r.text }}”</p>
+              </div>
+            </li>
+          </ul>
+
+          <form v-if="showReviewForm" class="review-form" @submit.prevent="submitReview">
             <div class="review-row">
               <input class="search-field" placeholder="Your name" v-model="form.name" required />
               <div class="star-picker" role="radiogroup" aria-label="Rating">
@@ -105,7 +139,7 @@ import ProductCard from './ProductCard.vue';
 export default {
   name:'ProductDetails',
   components:{ ProductCard },
-  data(){ return { index:0, spinning:false, startX:0, qty:1, selections:{}, form:{ name:'', stars:5, text:'', photo:'' } } },
+  data(){ return { index:0, spinning:false, startX:0, qty:1, selections:{}, showReviewForm:false, form:{ name:'', stars:5, text:'', photo:'' } } },
   computed:{
     open(){ return this.$store.getters['ui/productOpen']; },
     id(){ return this.$store.getters['ui/activeProductId']; },
@@ -115,6 +149,15 @@ export default {
     eta(){ const d=new Date(); d.setDate(d.getDate()+2); return d.toDateString(); },
     userReviews(){ return this.$store.getters['products/userReviews'](this.id); },
     reviewsCount(){ return (this.product?.reviews||0) + this.userReviews.length; },
+    averageRating(){
+      const baseCount = this.product?.reviews || 0;
+      const baseAvg = this.product?.rating || 0;
+      const userCount = this.userReviews.length;
+      const userTotal = this.userReviews.reduce((s,r)=>s + Number(r.stars||0), 0);
+      const totalCount = baseCount + userCount;
+      if(!totalCount) return 0;
+      return (baseAvg * baseCount + userTotal) / totalCount;
+    },
     related(){
       const all = this.$store.getters['products/allProducts'];
       if(!this.product) return [];
@@ -134,8 +177,10 @@ export default {
     add(){ if(this.product) this.$store.dispatch('cart/addToCart', { id:this.product.id, qty:this.qty }); },
     buyNow(){ this.add(); this.$store.dispatch('ui/gotoCheckout'); },
     addVia(id){ this.$store.dispatch('cart/addToCart', { id, qty:1 }); },
-    submitReview(){ if(!this.id) return; this.$store.dispatch('products/addReview', { id:this.id, review:{ ...this.form } }); this.form={ name:'', stars:5, text:'', photo:'' }; },
-    setStars(n){ this.form.stars = n; }
+    submitReview(){ if(!this.id) return; const review = { ...this.form, date:new Date().toISOString() }; this.$store.dispatch('products/addReview', { id:this.id, review }); this.form={ name:'', stars:5, text:'', photo:'' }; this.showReviewForm=false; },
+    setStars(n){ this.form.stars = n; },
+    initial(name){ return (name||'?').trim().charAt(0).toUpperCase(); },
+    formatDate(d){ try{ return new Date(d).toLocaleDateString(); } catch(e){ return ''; } }
   }
 }
 </script>
@@ -173,4 +218,19 @@ export default {
 .star-btn{background:transparent;border:0;color:#fbbf24;font-size:1rem;cursor:pointer}
 .review-preview{width:96px;height:96px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.06)}
 .review-actions{display:flex;justify-content:flex-end}
+.review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.review-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1rem}
+.review-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-md);padding:.75rem}
+.stat-label{margin:0 0 .25rem 0;color:var(--muted)}
+.stat-value{font-weight:900;font-size:1.25rem}
+.review-list{list-style:none;margin:0 0 1rem 0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+.review-card{display:flex;gap:.75rem;padding:.75rem;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+.review-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#1f2937,#0f172a);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--text)}
+.review-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.review-content{flex:1}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.review-name{margin:0;font-weight:700}
+.review-meta{display:flex;align-items:center;gap:.5rem;color:var(--muted)}
+.review-text{margin:.25rem 0 0 0}
+@media(max-width:900px){.review-stats{grid-template-columns:1fr}}
 </style>
