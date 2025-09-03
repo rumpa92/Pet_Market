@@ -1,5 +1,5 @@
 <template>
-  <article class="card">
+  <article class="card" @click="openDetails">
     <div class="card-media">
       <img :src="product.image" :alt="product.name" loading="lazy" />
       <button class="wish-btn" :aria-pressed="wished" @click.stop="toggleWish" aria-label="Toggle wishlist">
