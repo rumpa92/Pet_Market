@@ -30,6 +30,7 @@
     </main>
     <SiteFooter />
     <CartDrawer />
+    <ProductDetails />
   </div>
 </template>
 
