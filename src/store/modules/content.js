@@ -34,13 +34,13 @@ const state = () => ({
     { id:'seasonal', title:'Seasonal Care', subtitle:'Grooming kits, flea/tick solutions', filter:{ category:'Health' } }
   ],
   popularCategories: [
-    { id:'food', name:'Pet Food', emoji:'🍖' },
-    { id:'toys', name:'Toys', emoji:'🎾' },
-    { id:'beds', name:'Beds', emoji:'🛏' },
-    { id:'travel', name:'Carriers & Travel Bags', emoji:'👜' },
-    { id:'grooming', name:'Grooming Tools', emoji:'✂️' },
-    { id:'flea', name:'Flea & Tick Care', emoji:'🐾' },
-    { id:'collars', name:'Collars & Leashes', emoji:'🦴' }
+    { id:'food', name:'Pet Food', emoji:'🍖', image:'https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?q=80&w=800&auto=format&fit=crop' },
+    { id:'toys', name:'Toys', emoji:'🎾', image:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=800&auto=format&fit=crop' },
+    { id:'beds', name:'Beds', emoji:'🛏', image:'https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop' },
+    { id:'travel', name:'Carriers & Travel Bags', emoji:'👜', image:'https://images.unsplash.com/photo-1525253086316-d0c936c814f8?q=80&w=800&auto=format&fit=crop' },
+    { id:'grooming', name:'Grooming Tools', emoji:'✂️', image:'https://images.unsplash.com/photo-1612538498858-a0b35b7357b7?q=80&w=800&auto=format&fit=crop' },
+    { id:'flea', name:'Flea & Tick Care', emoji:'🐾', image:'https://images.unsplash.com/photo-1612538498858-a0b35b7357b7?q=80&w=800&auto=format&fit=crop' },
+    { id:'collars', name:'Collars & Leashes', emoji:'🦴', image:'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=800&auto=format&fit=crop' }
   ],
   services: [
     { id:'vet', title:'Vet Consultation', desc:'Certified vets, online & in-clinic' },
