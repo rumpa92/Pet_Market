@@ -27,6 +27,5 @@ export default {
 .location-bar{background:rgba(17,24,39,.4);border-bottom:1px solid rgba(255,255,255,.06)}
 .location-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-xl);padding:.5rem 0}
 .greeting{display:flex;align-items:center;gap:var(--space-lg)}
-.greeting-pet{color:var(--muted)}
 .loc-actions{display:flex;align-items:center;gap:var(--space-lg);flex-wrap:wrap}
-.</style>
+</style>
