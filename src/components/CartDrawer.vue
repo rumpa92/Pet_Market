@@ -7,7 +7,7 @@
       </header>
       <div class="drawer-body" v-if="items.length">
         <div v-for="l in items" :key="l.id" class="line">
-          <div class="thumb"><img :src="l.image" :alt="l.name" style="width:100%;height:100%;object-fit:cover" /></div>
+          <div class="thumb"><img class="thumb-img" :src="l.image" :alt="l.name" /></div>
           <div class="line-info">
             <h3 class="line-title">{{ l.name }}</h3>
             <div class="qty-wrap">
