@@ -14,7 +14,7 @@
     </div>
     <div class="card-actions">
       <span class="price">${{ product.price.toFixed(2) }}</span>
-      <button class="btn-primary" @click="onAdd">Add to cart</button>
+      <button class="btn-primary" @click.stop="onAdd">Add to cart</button>
     </div>
   </article>
 </template>
