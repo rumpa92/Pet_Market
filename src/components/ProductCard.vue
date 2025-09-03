@@ -30,8 +30,9 @@ export default {
     }
   },
   methods:{
-    onAdd(){ this.$emit('add'); this.$store.dispatch('profile/addRecentlyViewed', this.product.id); },
-    toggleWish(){ this.$store.dispatch('wishlist/toggleWishlist', this.product.id); }
+    onAdd(e){ if(e) e.stopPropagation(); this.$emit('add'); this.$store.dispatch('profile/addRecentlyViewed', this.product.id); },
+    toggleWish(){ this.$store.dispatch('wishlist/toggleWishlist', this.product.id); },
+    openDetails(){ this.$store.dispatch('ui/openProduct', this.product.id); }
   }
 }
 </script>
