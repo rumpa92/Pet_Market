@@ -1,0 +1,21 @@
+{
+  "name": "pet-supplies-market",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "serve": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5173"
+  },
+  "dependencies": {
+    "vue": "2.7.16",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "vite": "^4.5.0",
+    "vite-plugin-vue2": "^2.0.3",
+    "@vue/compiler-sfc": "2.7.16"
+  }
+}
