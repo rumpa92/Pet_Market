@@ -1,5 +1,6 @@
 <template>
   <div class="header-controls">
+    <button class="icon-btn" aria-label="Go back" @click="goBack">←</button>
     <div class="search-wrap">
       <label for="search" class="visually-hidden">Search products</label>
       <input id="search" class="search-field" type="search" :value="searchQuery" @input="onSearch($event.target.value)" placeholder="Find dog food for puppies" />
@@ -24,7 +25,9 @@ export default {
     ...mapGetters('cart', { count: 'count' }),
     ...mapGetters('ui', ['searchQuery','activeCategory']),
     wishlistCount(){ return this.$store.getters['wishlist/count']; },
-    canVoice(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+    canVoice(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
+    isCheckout(){ return this.$store.getters['ui/view'] === 'checkout'; },
+    productOpen(){ return this.$store.getters['ui/productOpen']; }
   },
   mounted(){
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -39,10 +42,15 @@ export default {
     }
   },
   methods: {
-    ...mapActions('ui', ['toggleCart','updateSearchQuery']),
+    ...mapActions('ui', ['toggleCart','updateSearchQuery','gotoHome','closeProduct']),
     onSearch(v){ this.updateSearchQuery(v); },
     startVoice(){ if(this.recognition) this.recognition.start(); },
-    openWishlist(){}
+    openWishlist(){},
+    goBack(){
+      if(this.productOpen){ this.closeProduct(); return; }
+      if(this.isCheckout){ this.gotoHome(); return; }
+      if(window.history && window.history.length > 1){ window.history.back(); }
+    }
   }
 }
 </script>
