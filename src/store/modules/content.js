@@ -79,7 +79,8 @@ const mutations = {
   setHeroIndex(state, idx){
     const len = state.heroSlides.length;
     state.heroIndex = ((idx % len) + len) % len;
-  }
+  },
+  addReview(state, review){ state.reviews.push(review); }
 };
 
 const actions = {
@@ -87,7 +88,8 @@ const actions = {
   nextAdoption({ commit, state }){ commit('setAdoptionIndex', state.adoption.index + 1); },
   prevAdoption({ commit, state }){ commit('setAdoptionIndex', state.adoption.index - 1); },
   nextHero({ commit, state }){ commit('setHeroIndex', state.heroIndex + 1); },
-  prevHero({ commit, state }){ commit('setHeroIndex', state.heroIndex - 1); }
+  prevHero({ commit, state }){ commit('setHeroIndex', state.heroIndex - 1); },
+  addReview({ commit }, review){ commit('addReview', review); }
 };
 
 const getters = {
