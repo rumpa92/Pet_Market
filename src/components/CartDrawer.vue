@@ -42,9 +42,10 @@ export default {
     ...mapGetters('cart', ['items','subtotal','tax','total'])
   },
   methods: {
-    ...mapActions('ui', ['closeCart','openCart','toggleCart']),
+    ...mapActions('ui', ['closeCart','openCart','toggleCart','gotoCheckout']),
     ...mapActions('cart', ['removeFromCart','updateQuantity']),
     close(){ this.closeCart(); },
+    proceed(){ this.gotoCheckout(); this.closeCart(); },
     remove(id){ this.removeFromCart(id); },
     inc(l){ this.updateQuantity({ id: l.id, qty: l.qty + 1 }); },
     dec(l){ this.updateQuantity({ id: l.id, qty: Math.max(1, l.qty - 1) }); }
