@@ -105,7 +105,6 @@
                   <p class="review-name">{{ r.name }}</p>
                   <div class="review-meta">
                     <span class="stars">{{ '★'.repeat(r.stars) }}{{ '☆'.repeat(5-r.stars) }}</span>
-                    <span v-if="r.date">· {{ formatDate(r.date) }}</span>
                   </div>
                 </div>
                 <p class="review-text">“{{ r.text }}”</p>
@@ -177,10 +176,9 @@ export default {
     add(){ if(this.product) this.$store.dispatch('cart/addToCart', { id:this.product.id, qty:this.qty }); },
     buyNow(){ this.add(); this.$store.dispatch('ui/gotoCheckout'); },
     addVia(id){ this.$store.dispatch('cart/addToCart', { id, qty:1 }); },
-    submitReview(){ if(!this.id) return; const review = { ...this.form, date:new Date().toISOString() }; this.$store.dispatch('products/addReview', { id:this.id, review }); this.form={ name:'', stars:5, text:'', photo:'' }; this.showReviewForm=false; },
+    submitReview(){ if(!this.id) return; const review = { ...this.form }; this.$store.dispatch('products/addReview', { id:this.id, review }); this.form={ name:'', stars:5, text:'', photo:'' }; this.showReviewForm=false; },
     setStars(n){ this.form.stars = n; },
-    initial(name){ return (name||'?').trim().charAt(0).toUpperCase(); },
-    formatDate(d){ try{ return new Date(d).toLocaleDateString(); } catch(e){ return ''; } }
+    initial(name){ return (name||'?').trim().charAt(0).toUpperCase(); }
   }
 }
 </script>
