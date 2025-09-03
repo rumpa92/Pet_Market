@@ -27,7 +27,7 @@
         <div class="kv"><span>Subtotal</span><span class="value">${{ subtotal.toFixed(2) }}</span></div>
         <div class="kv"><span>Tax</span><span class="value">${{ tax.toFixed(2) }}</span></div>
         <div class="kv"><span>Total</span><span class="value">${{ total.toFixed(2) }}</span></div>
-        <button class="checkout" @click="close">Proceed to Checkout</button>
+        <button class="checkout" @click="proceed">Proceed to Checkout</button>
       </footer>
     </aside>
   </div>
