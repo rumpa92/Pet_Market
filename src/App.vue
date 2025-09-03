@@ -51,6 +51,7 @@ import ReviewsSection from './components/ReviewsSection.vue';
 import PersonalizedRecommendations from './components/PersonalizedRecommendations.vue';
 import LoyaltyBanner from './components/LoyaltyBanner.vue';
 import SiteFooter from './components/SiteFooter.vue';
+import CheckoutSummary from './components/CheckoutSummary.vue';
 
 export default {
   name: 'AppShell',
