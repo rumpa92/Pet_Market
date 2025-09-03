@@ -34,6 +34,13 @@ body{margin:0;background:linear-gradient(180deg,#0b1020,#0b1020 40%,#0e1224);col
 .brand-mark{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #34d399, #10b981 60%, #059669);box-shadow:0 10px 30px rgba(16,185,129,.4)}
 .brand-title{font-size:1.25rem;font-weight:700;letter-spacing:.2px}
 
+/* Header additions */
+.main-nav{display:flex;gap:var(--space-md);flex-wrap:wrap}
+.nav-link{background:transparent;border:0;color:var(--text);opacity:.85;padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+.nav-link:hover{background:rgba(255,255,255,.06)}
+.icon-tray{display:flex;align-items:center;gap:var(--space-sm)}
+.mic-btn{margin-left:var(--space-sm);border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:var(--text);padding:.5rem .7rem;cursor:pointer}
+
 .search-wrap{flex:1;display:flex;align-items:center;gap:var(--space-md)}
 .search-field{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:.8rem 1rem;border-radius:999px;color:var(--text);outline:none;transition:border-color .2s, box-shadow .2s}
 .search-field:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
