@@ -1,8 +1,8 @@
 const state = () => ({
   userName: 'Friend',
   pets: [
-    { id:'dog1', species:'Dog', name:'Bruno', emoji:'🐶' },
-    { id:'cat1', species:'Cat', name:'Kitty', emoji:'🐱' }
+    { id:'dog1', species:'Dog', name:'Bruno', emoji:'🐶', age:'3 years', breed:'Labrador', photo:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=800&auto=format&fit=crop' },
+    { id:'cat1', species:'Cat', name:'Kitty', emoji:'🐱', age:'2 years', breed:'Tabby', photo:'https://images.unsplash.com/photo-1547955922-26be8f1f3c86?q=80&w=800&auto=format&fit=crop' }
   ],
   selectedPetId: 'dog1',
   location: { status:'idle', city:'Your area', coords:null },
