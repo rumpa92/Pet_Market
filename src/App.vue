@@ -10,13 +10,17 @@
         <HeaderBar />
       </div>
     </header>
+    <LocationBar />
     <main class="container">
       <HeroBanner />
       <CategoryHighlights />
+      <PopularCategories />
       <FeaturedCollections />
       <ServiceSection />
       <AdoptionSpotlight />
+      <NewsletterBanner />
       <BlogTips />
+      <ReviewsSection />
       <PersonalizedRecommendations />
       <LoyaltyBanner />
       <ProductGrid />
@@ -31,19 +35,23 @@ import HeaderBar from './components/HeaderBar.vue';
 import ProductGrid from './components/ProductGrid.vue';
 import CartDrawer from './components/CartDrawer.vue';
 import TopBanner from './components/TopBanner.vue';
+import LocationBar from './components/LocationBar.vue';
 import HeroBanner from './components/HeroBanner.vue';
 import CategoryHighlights from './components/CategoryHighlights.vue';
+import PopularCategories from './components/PopularCategories.vue';
 import FeaturedCollections from './components/FeaturedCollections.vue';
 import ServiceSection from './components/ServiceSection.vue';
 import AdoptionSpotlight from './components/AdoptionSpotlight.vue';
+import NewsletterBanner from './components/NewsletterBanner.vue';
 import BlogTips from './components/BlogTips.vue';
+import ReviewsSection from './components/ReviewsSection.vue';
 import PersonalizedRecommendations from './components/PersonalizedRecommendations.vue';
 import LoyaltyBanner from './components/LoyaltyBanner.vue';
 import SiteFooter from './components/SiteFooter.vue';
 
 export default {
   name: 'AppShell',
-  components: { HeaderBar, ProductGrid, CartDrawer, TopBanner, HeroBanner, CategoryHighlights, FeaturedCollections, ServiceSection, AdoptionSpotlight, BlogTips, PersonalizedRecommendations, LoyaltyBanner, SiteFooter }
+  components: { HeaderBar, ProductGrid, CartDrawer, TopBanner, LocationBar, HeroBanner, CategoryHighlights, PopularCategories, FeaturedCollections, ServiceSection, AdoptionSpotlight, NewsletterBanner, BlogTips, ReviewsSection, PersonalizedRecommendations, LoyaltyBanner, SiteFooter }
 }
 </script>
 
