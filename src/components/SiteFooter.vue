@@ -9,7 +9,7 @@
           <li><a href="#" class="footer-link">Services</a></li>
           <li><a href="#" class="footer-link">Adoption</a></li>
           <li><a href="#" class="footer-link">Blog</a></li>
-          <li><a href="#" class="footer-link">Contact</a></li>
+          <li><a href="#" class="footer-link">Help</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -28,6 +28,17 @@
           <input id="email" class="search-field" type="email" placeholder="Get pet care tips & offers" required />
           <button class="btn-primary" type="submit">Subscribe</button>
         </form>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title">Language</h3>
+        <select class="search-field" aria-label="Language">
+          <option>English</option>
+          <option>Español</option>
+          <option>Français</option>
+        </select>
+        <div class="legal">
+          <a href="#" class="footer-link">Privacy</a> · <a href="#" class="footer-link">Terms</a>
+        </div>
       </div>
     </div>
   </footer>
