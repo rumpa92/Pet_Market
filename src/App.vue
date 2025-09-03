@@ -12,18 +12,21 @@
     </header>
     <LocationBar />
     <main class="container">
-      <HeroBanner />
-      <CategoryHighlights />
-      <PopularCategories />
-      <FeaturedCollections />
-      <ServiceSection />
-      <AdoptionSpotlight />
-      <NewsletterBanner />
-      <BlogTips />
-      <ReviewsSection />
-      <PersonalizedRecommendations />
-      <LoyaltyBanner />
-      <ProductGrid />
+      <CheckoutSummary v-if="$store.getters['ui/view']==='checkout'" />
+      <template v-else>
+        <HeroBanner />
+        <CategoryHighlights />
+        <PopularCategories />
+        <FeaturedCollections />
+        <ServiceSection />
+        <AdoptionSpotlight />
+        <NewsletterBanner />
+        <BlogTips />
+        <ReviewsSection />
+        <PersonalizedRecommendations />
+        <LoyaltyBanner />
+        <ProductGrid />
+      </template>
     </main>
     <SiteFooter />
     <CartDrawer />
