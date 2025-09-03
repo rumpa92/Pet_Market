@@ -22,7 +22,7 @@ export default {
   },
   methods: {
     ...mapActions('cart', ['addToCart']),
-    add(id){ this.addToCart({ id, qty: 1 }); }
+    add(id){ this.addToCart({ id, qty: 1 }); this.$store.dispatch('profile/addRecentlyViewed', id); }
   }
 }
 </script>
