@@ -1,28 +1,46 @@
 const state = () => ({
-  hero: {
-    title: 'Everything Your Pet Needs, All in One Place.',
-    subtitle: 'Quality supplies, trusted services, and loving adoptions — all tailored for your best friend.',
-    media: {
-      type: 'image',
-      src: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=1600&auto=format&fit=crop'
+  heroSlides: [
+    {
+      title: 'Deals of the Day',
+      subtitle: 'Save on food, grooming, toys and more.',
+      media: { type:'image', src:'https://images.unsplash.com/photo-1546238232-20216dec9f18?q=80&w=1600&auto=format&fit=crop' },
+      ctas: [ { id:'shop', label:'Shop Now' } ]
     },
-    ctas: [
-      { id: 'shop', label: 'Shop Now' },
-      { id: 'service', label: 'Book a Service' },
-      { id: 'adopt', label: 'Adopt a Pet' }
-    ]
-  },
+    {
+      title: 'Book Vet or Grooming Services Online',
+      subtitle: 'Trusted professionals, at your convenience.',
+      media: { type:'image', src:'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1600&auto=format&fit=crop' },
+      ctas: [ { id:'service', label:'Book Service' } ]
+    },
+    {
+      title: 'Adoption Spotlight',
+      subtitle: 'Give a loving home to a pet near you.',
+      media: { type:'image', src:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1600&auto=format&fit=crop' },
+      ctas: [ { id:'adopt', label:'Adopt' } ]
+    }
+  ],
+  heroIndex: 0,
   categories: [
     { id:'dog', name:'Dog Care', emoji:'🐶', image:'https://images.unsplash.com/photo-1507149833265-60c372daea22?q=80&w=1200&auto=format&fit=crop' },
     { id:'cat', name:'Cat Care', emoji:'🐱', image:'https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1200&auto=format&fit=crop' },
     { id:'bird', name:'Birds', emoji:'🐦', image:'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1200&auto=format&fit=crop' },
     { id:'fish', name:'Fish & Aquatic', emoji:'🐠', image:'https://images.unsplash.com/photo-1524704654690-b56dc8e1a4d5?q=80&w=1200&auto=format&fit=crop' },
-    { id:'small', name:'Small Pets', emoji:'🐇', image:'https://images.unsplash.com/photo-1543862470-311b9d0b6006?q=80&w=1200&auto=format&fit=crop' }
+    { id:'small', name:'Small Pets', emoji:'🐇', image:'https://images.unsplash.com/photo-1543862470-311b9d0b6006?q=80&w=1200&auto=format&fit=crop' },
+    { id:'reptile', name:'Reptile', emoji:'🦎', image:'' }
   ],
   collections: [
     { id:'food', title:'Pet Food Deals', subtitle:'Healthy Meals for Happy Pets', filter:{ category:'Food' } },
     { id:'toys', title:'Best-Selling Toys', subtitle:'Interactive & durable toys', filter:{ category:'Toys' } },
     { id:'seasonal', title:'Seasonal Care', subtitle:'Grooming kits, flea/tick solutions', filter:{ category:'Health' } }
+  ],
+  popularCategories: [
+    { id:'food', name:'Pet Food', emoji:'🍖' },
+    { id:'toys', name:'Toys', emoji:'🎾' },
+    { id:'beds', name:'Beds', emoji:'🛏' },
+    { id:'travel', name:'Carriers & Travel Bags', emoji:'👜' },
+    { id:'grooming', name:'Grooming Tools', emoji:'✂️' },
+    { id:'flea', name:'Flea & Tick Care', emoji:'🐾' },
+    { id:'collars', name:'Collars & Leashes', emoji:'🦴' }
   ],
   services: [
     { id:'vet', title:'Vet Consultation', desc:'Certified vets, online & in-clinic' },
@@ -44,7 +62,12 @@ const state = () => ({
     { id:'b3', title:'Grooming Hacks', excerpt:'Keep coats shiny and nails trim with ease.' }
   ],
   banner: { text: 'Join Pet Lovers Club – Get Rewards & Exclusive Discounts.', cta: 'Sign Up Free' },
-  topBanner: { text: 'Free 2-day shipping on orders over $49 • 24/7 Vet Chat', visible: true }
+  topBanner: { text: 'Free 2-day shipping on orders over $49 • 24/7 Vet Chat', visible: true },
+  reviews: [
+    { id:'r1', stars:5, text:'Fantastic quality and fast delivery!', author:'Priya & Bruno' },
+    { id:'r2', stars:4, text:'Great selection for my cat Kitty.', author:'Rahul & Kitty' },
+    { id:'r3', stars:5, text:'Booking grooming was seamless.', author:'Aisha' }
+  ]
 });
 
 const mutations = {
@@ -52,17 +75,24 @@ const mutations = {
   setAdoptionIndex(state, idx){
     const len = state.adoption.pets.length;
     state.adoption.index = ((idx % len) + len) % len;
+  },
+  setHeroIndex(state, idx){
+    const len = state.heroSlides.length;
+    state.heroIndex = ((idx % len) + len) % len;
   }
 };
 
 const actions = {
   dismissTopBanner({ commit }){ commit('setTopBannerVisible', false); },
   nextAdoption({ commit, state }){ commit('setAdoptionIndex', state.adoption.index + 1); },
-  prevAdoption({ commit, state }){ commit('setAdoptionIndex', state.adoption.index - 1); }
+  prevAdoption({ commit, state }){ commit('setAdoptionIndex', state.adoption.index - 1); },
+  nextHero({ commit, state }){ commit('setHeroIndex', state.heroIndex + 1); },
+  prevHero({ commit, state }){ commit('setHeroIndex', state.heroIndex - 1); }
 };
 
 const getters = {
-  hero: s => s.hero,
+  heroSlides: s => s.heroSlides,
+  heroIndex: s => s.heroIndex,
   shopByPet: s => s.categories,
   collections: s => s.collections,
   services: s => s.services,
@@ -70,7 +100,9 @@ const getters = {
   adoptionIndex: s => s.adoption.index,
   blog: s => s.blog,
   loyaltyBanner: s => s.banner,
-  topBanner: s => s.topBanner
+  topBanner: s => s.topBanner,
+  popularCategories: s => s.popularCategories,
+  reviews: s => s.reviews
 };
 
 export default { namespaced: true, state, mutations, actions, getters };
