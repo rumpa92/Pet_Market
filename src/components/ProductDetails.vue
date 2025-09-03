@@ -79,18 +79,21 @@
         <div class="pd-reviews">
           <h3 class="card-title">Customer Reviews</h3>
           <ul class="list"><li v-for="(r,i) in userReviews" :key="i">“{{ r.text }}” — {{ r.name }} ({{ r.stars }}★)</li></ul>
-          <form class="checkout-form" @submit.prevent="submitReview">
-            <input class="search-field" placeholder="Your name" v-model="form.name" required />
-            <select class="search-field" v-model.number="form.stars" required>
-              <option :value="5">5</option>
-              <option :value="4">4</option>
-              <option :value="3">3</option>
-              <option :value="2">2</option>
-              <option :value="1">1</option>
-            </select>
-            <textarea class="search-field" rows="3" placeholder="Write a review" v-model="form.text" required></textarea>
-            <input class="search-field" placeholder="Photo URL (optional)" v-model="form.photo" />
-            <button class="btn-primary" type="submit">Submit Review</button>
+          <form class="review-form" @submit.prevent="submitReview">
+            <div class="review-row">
+              <input class="search-field" placeholder="Your name" v-model="form.name" required />
+              <div class="star-picker" role="radiogroup" aria-label="Rating">
+                <button v-for="n in 5" :key="n" type="button" class="star-btn" :aria-pressed="form.stars===n" @click="setStars(n)">{{ n <= form.stars ? '★' : '☆' }}</button>
+              </div>
+              <input class="search-field" placeholder="Photo URL (optional)" v-model="form.photo" />
+            </div>
+            <div class="review-row">
+              <textarea class="search-field" rows="3" placeholder="Write a review" v-model="form.text" required></textarea>
+              <div v-if="form.photo" class="review-preview"><img :src="form.photo" alt="Preview" class="thumb-img"/></div>
+            </div>
+            <div class="review-actions">
+              <button class="btn-primary" type="submit">Submit Review</button>
+            </div>
           </form>
         </div>
       </div>
@@ -131,7 +134,8 @@ export default {
     add(){ if(this.product) this.$store.dispatch('cart/addToCart', { id:this.product.id, qty:this.qty }); },
     buyNow(){ this.add(); this.$store.dispatch('ui/gotoCheckout'); },
     addVia(id){ this.$store.dispatch('cart/addToCart', { id, qty:1 }); },
-    submitReview(){ if(!this.id) return; this.$store.dispatch('products/addReview', { id:this.id, review:{ ...this.form } }); this.form={ name:'', stars:5, text:'', photo:'' }; }
+    submitReview(){ if(!this.id) return; this.$store.dispatch('products/addReview', { id:this.id, review:{ ...this.form } }); this.form={ name:'', stars:5, text:'', photo:'' }; },
+    setStars(n){ this.form.stars = n; }
   }
 }
 </script>
@@ -162,4 +166,11 @@ export default {
 .pd-badges{display:flex;gap:.5rem;flex-wrap:wrap}
 .pd-section{margin-top:.5rem}
 .pd-related{margin-top:var(--space-xl)}
+.review-form{display:flex;flex-direction:column;gap:.75rem}
+.review-row{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem}
+@media(max-width:900px){.review-row{grid-template-columns:1fr}}
+.star-picker{display:flex;align-items:center;gap:.25rem;padding:.4rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.star-btn{background:transparent;border:0;color:#fbbf24;font-size:1rem;cursor:pointer}
+.review-preview{width:96px;height:96px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.06)}
+.review-actions{display:flex;justify-content:flex-end}
 </style>
